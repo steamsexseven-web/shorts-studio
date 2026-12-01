@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.env
+.cache/
+projects/*
+!projects/.gitkeep
+exports/*
+!exports/.gitkeep
+logs/*
+!logs/.gitkeep
+assets/sounds/generated/
+.venv/
+venv/

@@ -1,0 +1,232 @@
+{
+  "title": "Как Австралия проиграла войну птицам",
+  "mood": "comedic",
+  "description": "В 1932 году австралийская армия вышла с пулемётами против эму. Что могло пойти не так?",
+  "hashtags": [
+    "#shorts",
+    "#история",
+    "#факты",
+    "#эму",
+    "#австралия"
+  ],
+  "scenes": [
+    {
+      "role": "hook",
+      "narration": "В 1932 году армия Австралии объявила войну птицам. И проиграла.",
+      "emphasis": [
+        "проиграла"
+      ],
+      "visual": {
+        "type": "photo",
+        "queries": [
+          "Emu War 1932",
+          "Australian soldiers Emu War"
+        ]
+      },
+      "camera": "quick_zoom",
+      "transition_in": "cut"
+    },
+    {
+      "role": "setup",
+      "narration": "Около 20 000 эму напали на пшеничные поля Западной Австралии.",
+      "emphasis": [
+        "пшеничные"
+      ],
+      "visual": {
+        "type": "photo",
+        "queries": [
+          "emu Dromaius novaehollandiae",
+          "Dromaius novaehollandiae field"
+        ]
+      },
+      "camera": "pan_right",
+      "transition_in": "whip",
+      "accent": {
+        "type": "text_pop",
+        "text": "20 000 ЭМУ",
+        "trigger": "эму"
+      }
+    },
+    {
+      "role": "detail",
+      "narration": "Фермеры-ветераны попросили у министра обороны пулемёты. Министр согласился.",
+      "emphasis": [
+        "пулемёты"
+      ],
+      "visual": {
+        "type": "photo",
+        "queries": [
+          "George Pearce",
+          "World War I Australian veterans",
+          "Lewis gun"
+        ]
+      },
+      "camera": "zoom_in",
+      "transition_in": "zoom",
+      "meme": {
+        "category": "irony",
+        "trigger": "согласился",
+        "reason": "пулемёты против птиц одобрили без вопросов",
+        "caption": "ОТЛИЧНЫЙ ПЛАН"
+      }
+    },
+    {
+      "role": "detail",
+      "narration": "На фронт отправили майора, двух солдат, два пулемёта и 10 000 патронов.",
+      "emphasis": [
+        "10 000"
+      ],
+      "visual": {
+        "type": "number_card",
+        "card_text": "10 000",
+        "card_sub": "патронов против эму",
+        "queries": [
+          "Lewis gun",
+          "Lewis gun soldiers"
+        ]
+      },
+      "camera": "smooth_zoom",
+      "transition_in": "flash"
+    },
+    {
+      "role": "escalation",
+      "narration": "4 ноября к засаде шли больше 1 000 эму. Но после 12 птиц пулемёт заклинило.",
+      "emphasis": [
+        "заклинило"
+      ],
+      "visual": {
+        "type": "photo",
+        "queries": [
+          "Emu War",
+          "Dromaius novaehollandiae group",
+          "Dromaius novaehollandiae walking"
+        ]
+      },
+      "camera": "zoom_in",
+      "transition_in": "whip",
+      "meme": {
+        "category": "fail",
+        "trigger": "заклинило",
+        "reason": "оружие подвело в самый удобный момент"
+      }
+    },
+    {
+      "role": "detail",
+      "narration": "А эму действовали как партизаны: разбегались мелкими группами, и у каждой стаи был дозорный.",
+      "emphasis": [
+        "партизаны"
+      ],
+      "visual": {
+        "type": "photo",
+        "queries": [
+          "Dromaius novaehollandiae head",
+          "Dromaius novaehollandiae close"
+        ]
+      },
+      "camera": "focus_shift",
+      "transition_in": "glitch",
+      "accent": {
+        "type": "arrow",
+        "text": "ДОЗОРНЫЙ",
+        "trigger": "дозорный"
+      }
+    },
+    {
+      "role": "escalation",
+      "narration": "Пулемёт поставили на грузовик. Но он не догнал птиц, а из-за тряски стрелять было невозможно.",
+      "emphasis": [
+        "грузовик"
+      ],
+      "visual": {
+        "type": "photo",
+        "queries": [
+          "1930s truck Australia",
+          "Dromaius novaehollandiae running"
+        ]
+      },
+      "camera": "shake",
+      "transition_in": "motion_blur",
+      "meme": {
+        "category": "absurd",
+        "trigger": "тряски",
+        "reason": "погоня армии за птицами на грузовике"
+      }
+    },
+    {
+      "role": "twist",
+      "narration": "В отчёте написали: потерь нет. Кроме чувства собственного достоинства.",
+      "emphasis": [
+        "достоинства"
+      ],
+      "visual": {
+        "type": "text_card",
+        "card_text": "Потерь нет",
+        "card_sub": "кроме достоинства",
+        "queries": [
+          "Emu War 1932"
+        ]
+      },
+      "camera": "smooth_zoom",
+      "transition_in": "glitch"
+    },
+    {
+      "role": "detail",
+      "narration": "Сам майор признал: эму держат пулемёты, как танки.",
+      "emphasis": [
+        "танки"
+      ],
+      "visual": {
+        "type": "photo",
+        "queries": [
+          "Dromaius novaehollandiae portrait",
+          "Dromaius novaehollandiae head"
+        ]
+      },
+      "camera": "quick_zoom",
+      "transition_in": "zoom",
+      "accent": {
+        "type": "text_pop",
+        "text": "КАК ТАНКИ",
+        "trigger": "танки"
+      }
+    },
+    {
+      "role": "punchline",
+      "narration": "Во второй попытке он насчитал 986 птиц на 9 860 патронов. Ровно по 10 на каждую.",
+      "emphasis": [
+        "Ровно"
+      ],
+      "visual": {
+        "type": "photo",
+        "queries": [
+          "Emu War 1932",
+          "deceased emu Emu War"
+        ]
+      },
+      "camera": "zoom_out",
+      "transition_in": "flash",
+      "meme": {
+        "category": "disbelief",
+        "trigger": "Ровно",
+        "reason": "подозрительно ровная статистика",
+        "caption": "РОВНО, ДА?"
+      }
+    },
+    {
+      "role": "ending",
+      "narration": "В 1934 году фермеры снова попросили армию. Им отказали. Эму победили.",
+      "emphasis": [
+        "победили"
+      ],
+      "visual": {
+        "type": "photo",
+        "queries": [
+          "Dromaius novaehollandiae",
+          "Dromaius novaehollandiae standing"
+        ]
+      },
+      "camera": "zoom_out",
+      "transition_in": "mask"
+    }
+  ]
+}
