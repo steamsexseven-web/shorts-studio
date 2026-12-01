@@ -1,0 +1,9 @@
+{
+  "name": "LAST BELL",
+  "short_name": "LAST BELL",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#000000",
+  "theme_color": "#000000"
+}

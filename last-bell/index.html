@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>LAST BELL</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<div id="ui">
+  <div id="vignette"></div>
+  <div id="flash"></div>
+  <div id="lockerview"><div class="slit"></div><div class="slit"></div><div class="slit"></div></div>
+
+  <!-- LOADING -->
+  <section id="s-loading" class="screen show">
+    <div class="center">
+      <h1 class="logo">LAST BELL</h1>
+      <p class="sub" id="loading-text">Загрузка...</p>
+    </div>
+  </section>
+
+  <!-- MAIN MENU -->
+  <section id="s-menu" class="screen">
+    <div class="menu-wrap">
+      <h1 class="logo">LAST BELL</h1>
+      <p class="sub">Последний звонок прозвенел давно. Сторож остался.</p>
+      <nav class="menu">
+        <button data-go="continue" id="btn-continue" class="hidden">CONTINUE</button>
+        <button data-go="newgame">NEW GAME</button>
+        <button data-go="coop">COOPERATIVE</button>
+        <button data-go="settings">SETTINGS</button>
+        <button data-go="credits">CREDITS</button>
+        <button data-go="exit">EXIT</button>
+      </nav>
+      <p class="hint" id="desktop-hint"></p>
+    </div>
+  </section>
+
+  <!-- NEW GAME / DIFFICULTY -->
+  <section id="s-newgame" class="screen">
+    <div class="panel">
+      <h2>СЛОЖНОСТЬ</h2>
+      <nav class="menu">
+        <button data-diff="easy">ЛЁГКАЯ<small>5 попыток, Смотритель медленнее</small></button>
+        <button data-diff="normal">НОРМАЛЬНАЯ<small>3 попытки</small></button>
+        <button data-diff="nightmare">КОШМАР<small>1 попытка, он видит дальше и быстрее</small></button>
+      </nav>
+      <button class="back" data-go="menu">НАЗАД</button>
+    </div>
+  </section>
+
+  <!-- COOP -->
+  <section id="s-coop" class="screen">
+    <div class="panel">
+      <h2>COOPERATIVE</h2>
+      <label class="field">Имя игрока<input id="inp-name" maxlength="14" placeholder="Игрок"></label>
+      <nav class="menu">
+        <button id="btn-host">HOST GAME</button>
+      </nav>
+      <label class="field">Код комнаты<input id="inp-code" inputmode="numeric" maxlength="6" placeholder="например 4821"></label>
+      <nav class="menu">
+        <button id="btn-join">JOIN GAME</button>
+      </nav>
+      <p class="hint">Кооператив до 4 игроков. Браузер не умеет открывать прямые LAN-сокеты, поэтому соединение идёт через WebRTC: интернет нужен только для «рукопожатия», дальше устройства в одной Wi-Fi сети обычно общаются напрямую.</p>
+      <p class="err" id="coop-err"></p>
+      <button class="back" data-go="menu">НАЗАД</button>
+    </div>
+  </section>
+
+  <!-- LOBBY -->
+  <section id="s-lobby" class="screen">
+    <div class="panel">
+      <h2>ЛОББИ</h2>
+      <p class="code-line">Код комнаты: <b id="lobby-code">----</b></p>
+      <h3>PLAYER LIST</h3>
+      <ul id="lobby-list"></ul>
+      <div id="lobby-diff" class="seg">
+        <button data-ldiff="easy">ЛЁГКАЯ</button><button data-ldiff="normal" class="on">НОРМ.</button><button data-ldiff="nightmare">КОШМАР</button>
+      </div>
+      <nav class="menu">
+        <button id="btn-start">START GAME</button>
+      </nav>
+      <p class="hint" id="lobby-hint"></p>
+      <button class="back" id="btn-leave">ПОКИНУТЬ</button>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="s-settings" class="screen">
+    <div class="panel">
+      <h2>SETTINGS</h2>
+      <h3>Графика</h3>
+      <div class="seg" id="seg-gfx">
+        <button data-gfx="low">LOW</button><button data-gfx="medium">MEDIUM</button><button data-gfx="high">HIGH</button>
+      </div>
+      <label class="row">Чувствительность камеры <input type="range" id="set-sens" min="0.2" max="3" step="0.05"></label>
+      <label class="row">Инвертировать ось Y <input type="checkbox" id="set-invert"></label>
+      <label class="row">Размер кнопок <input type="range" id="set-ui" min="0.8" max="1.4" step="0.05"></label>
+      <label class="row">Показывать FPS <input type="checkbox" id="set-fps"></label>
+      <h3>Звук</h3>
+      <label class="row">Master <input type="range" id="set-vm" min="0" max="1" step="0.05"></label>
+      <label class="row">Music <input type="range" id="set-vmu" min="0" max="1" step="0.05"></label>
+      <label class="row">Effects <input type="range" id="set-vfx" min="0" max="1" step="0.05"></label>
+      <p class="hint">Тени (HIGH) применяются при следующем запуске уровня.</p>
+      <button class="back" id="btn-settings-back">НАЗАД</button>
+    </div>
+  </section>
+
+  <!-- CREDITS -->
+  <section id="s-credits" class="screen">
+    <div class="panel">
+      <h2>CREDITS</h2>
+      <p>LAST BELL — браузерная версия.</p>
+      <p>Геймдизайн и идея: Steam.</p>
+      <p>Код, процедурные текстуры, модели и звук: написаны с нуля для этого проекта.</p>
+      <p>Движок рендеринга: three.js (MIT). Сеть: PeerJS (MIT).</p>
+      <p>Все звуки синтезируются в реальном времени через Web Audio API. Сторонних аудиофайлов и моделей нет.</p>
+      <button class="back" data-go="menu">НАЗАД</button>
+    </div>
+  </section>
+
+  <!-- HUD -->
+  <section id="s-hud" class="screen">
+    <div id="hud-top">
+      <div id="hud-status">
+        <div class="stat"><span>ЖИЗНИ</span><b id="hud-lives">3</b></div>
+        <div class="stat bar"><span>ФОНАРЬ</span><i><em id="hud-battery"></em></i></div>
+        <div class="stat bar"><span>ДЫХАНИЕ</span><i><em id="hud-stamina"></em></i></div>
+      </div>
+      <div id="hud-obj"></div>
+      <div id="hud-fps"></div>
+    </div>
+    <div id="crosshair"></div>
+    <div id="hud-prompt"></div>
+    <div id="hud-toast"></div>
+    <div id="invbar"></div>
+    <div id="invpanel" class="hidden">
+      <h3 id="inv-name">Инвентарь</h3>
+      <p id="inv-desc"></p>
+      <h3>Записки</h3>
+      <ul id="journal"></ul>
+    </div>
+
+    <div id="touch">
+      <div id="joyzone"><div id="joybase"><div id="joyknob"></div></div></div>
+      <div id="lookzone"></div>
+      <div id="btns">
+        <button class="tbtn big" data-act="interact" id="b-interact">ДЕЙСТВИЕ</button>
+        <button class="tbtn" data-act="run" id="b-run">БЕГ</button>
+        <button class="tbtn" data-act="crouch" id="b-crouch">ПРИСЕСТЬ</button>
+        <button class="tbtn" data-act="use">ИСП.</button>
+        <button class="tbtn" data-act="light" id="b-light">ФОНАРЬ</button>
+        <button class="tbtn" data-act="drop">БРОСИТЬ</button>
+        <button class="tbtn" data-act="inv">ИНВ.</button>
+      </div>
+      <button id="b-pause" class="tbtn" data-act="pause">II</button>
+    </div>
+  </section>
+
+  <!-- PAUSE -->
+  <section id="s-pause" class="screen modal">
+    <div class="panel">
+      <h2>ПАУЗА</h2>
+      <nav class="menu">
+        <button id="btn-resume">ПРОДОЛЖИТЬ</button>
+        <button id="btn-save">СОХРАНИТЬ</button>
+        <button id="btn-pause-settings">SETTINGS</button>
+        <button id="btn-quit">ГЛАВНОЕ МЕНЮ</button>
+      </nav>
+      <p class="hint" id="pause-hint"></p>
+    </div>
+  </section>
+
+  <!-- NOTE -->
+  <section id="s-note" class="screen modal">
+    <div class="paper">
+      <h3 id="note-title"></h3>
+      <p id="note-text"></p>
+      <button id="btn-note-close">ЗАКРЫТЬ</button>
+    </div>
+  </section>
+
+  <!-- KEYPAD -->
+  <section id="s-keypad" class="screen modal">
+    <div class="keypad">
+      <div id="kp-display">____</div>
+      <div class="kp-grid">
+        <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+        <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+        <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+        <button data-k="C">C</button><button data-k="0">0</button><button data-k="OK">OK</button>
+      </div>
+      <button id="btn-kp-close">ОТОЙТИ</button>
+    </div>
+  </section>
+
+  <!-- END -->
+  <section id="s-end" class="screen">
+    <div class="center">
+      <h1 class="logo" id="end-title"></h1>
+      <p class="sub" id="end-text"></p>
+      <nav class="menu"><button id="btn-end-menu">ГЛАВНОЕ МЕНЮ</button></nav>
+    </div>
+  </section>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
